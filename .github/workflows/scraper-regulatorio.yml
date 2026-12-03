@@ -1,10 +1,8 @@
 name: Reporte Regulatorio Diario
 
 on:
-  schedule:
-    # GitHub Actions aplica una demora de cola de ~7 horas en el evento 'schedule' de este repositorio.
-    # Programado a las 03:30 UTC para que, tras la cola de GitHub (~7h), se ejecute entre las 10:30 y 11:00 UTC (07:30 - 08:00 AM Argentina).
-    - cron: '30 03 * * 1-5'
+  # Disparado externamente vía Google Apps Script (workflow_dispatch) a las 08:00 AM ART
+  # para evitar las demoras de 10-23 horas de la cola nativa 'schedule' de GitHub Actions.
   workflow_dispatch:
 
 jobs:
